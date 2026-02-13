@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Dashboard</title>
+  <link rel="stylesheet" href="mentor-dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2 class="logo">Mentor Panel</h2>
+
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('students')">🎓 My Students</a>
+    <a href="#" onclick="showSection('task')">📌 Assign Task</a>
+    <a href="#" onclick="showSection('feedback')">📝 Give Feedback</a>
+    <a href="#" onclick="showSection('viewtasks')">📋 View Tasks</a>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="section">
+      <div class="header">
+        <h1>Welcome Mentor 🧑‍🏫</h1>
+        <p>Track Students, Assign Tasks and Give Feedback</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Students</h3>
+          <p id="studentCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Tasks Assigned</h3>
+          <p id="taskCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Feedback Given</h3>
+          <p id="feedbackCount">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENTS SECTION -->
+    <div id="students" class="section hidden">
+      <h2>My Assigned Students</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </div>
+
+    <!-- ASSIGN TASK SECTION -->
+    <div id="task" class="section hidden">
+      <h2>Assign Task</h2>
+
+      <div class="form-box">
+        <label>Select Student</label>
+        <select id="taskStudentSelect"></select>
+
+        <label>Task Title</label>
+        <input type="text" id="taskTitle" placeholder="Enter task title">
+
+        <label>Task Description</label>
+        <textarea id="taskDesc" placeholder="Enter task description"></textarea>
+
+        <button onclick="assignTask()">Assign Task</button>
+      </div>
+
+      <p id="taskMsg" class="msg"></p>
+    </div>
+
+    <!-- FEEDBACK SECTION -->
+    <div id="feedback" class="section hidden">
+      <h2>Give Feedback</h2>
+
+      <div class="form-box">
+        <label>Select Student</label>
+        <select id="feedbackStudentSelect"></select>
+
+        <label>Feedback</label>
+        <textarea id="feedbackText" placeholder="Enter feedback"></textarea>
+
+        <button onclick="giveFeedback()">Submit Feedback</button>
+      </div>
+
+      <p id="feedbackMsg" class="msg"></p>
+    </div>
+
+    <!-- VIEW TASKS SECTION -->
+    <div id="viewtasks" class="section hidden">
+      <h2>Task List</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Task Title</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="taskTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="mentor-dashboard.js"></script>
+</body>
+</html>

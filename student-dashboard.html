@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="student-dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2 class="logo">Student Panel</h2>
+
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('mentor')">👨‍🏫 My Mentor</a>
+    <a href="#" onclick="showSection('progress')">📈 Upload Progress</a>
+    <a href="#" onclick="showSection('tasks')">📌 My Tasks</a>
+    <a href="#" onclick="showSection('feedback')">📝 Feedback</a>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="section">
+      <div class="header">
+        <h1>Welcome Student 🎓</h1>
+        <p>Update your progress and check tasks & feedback</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Tasks</h3>
+          <p id="taskCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Progress Updates</h3>
+          <p id="progressCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Feedback Received</h3>
+          <p id="feedbackCount">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENTOR SECTION -->
+    <div id="mentor" class="section hidden">
+      <h2>My Mentor Details</h2>
+
+      <div class="mentor-box">
+        <p><b>Name:</b> <span id="mentorName">Dr. Kumar</span></p>
+        <p><b>Email:</b> <span id="mentorEmail">kumar@gmail.com</span></p>
+        <p><b>Department:</b> <span id="mentorDept">EEE</span></p>
+      </div>
+    </div>
+
+    <!-- PROGRESS SECTION -->
+    <div id="progress" class="section hidden">
+      <h2>Upload Progress Update</h2>
+
+      <div class="form-box">
+        <label>Progress Update</label>
+        <textarea id="progressText" placeholder="Enter your progress update..."></textarea>
+
+        <button onclick="uploadProgress()">Upload</button>
+      </div>
+
+      <p id="progressMsg" class="msg"></p>
+
+      <h3 style="margin-top:30px;">My Progress History</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Progress Update</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="progressTable"></tbody>
+      </table>
+    </div>
+
+    <!-- TASKS SECTION -->
+    <div id="tasks" class="section hidden">
+      <h2>My Tasks</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Task Title</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="taskTable"></tbody>
+      </table>
+    </div>
+
+    <!-- FEEDBACK SECTION -->
+    <div id="feedback" class="section hidden">
+      <h2>Mentor Feedback</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feedback</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="student-dashboard.js"></script>
+</body>
+</html>

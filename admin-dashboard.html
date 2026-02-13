@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('mentor')">👨‍🏫 Add Mentor</a>
+    <a href="#" onclick="showSection('student')">🎓 Add Student</a>
+    <a href="#" onclick="showSection('assign')">📌 Assign Student</a>
+    <a href="#" onclick="showSection('view')">📋 View Users</a>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="section">
+      <div class="header">
+        <h1>Welcome Admin 👑</h1>
+        <p>Mentor Dashboard Management System</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Mentors</h3>
+          <p id="mentorCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Students</h3>
+          <p id="studentCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Assignments</h3>
+          <p id="assignCount">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD MENTOR SECTION -->
+    <div id="mentor" class="section hidden">
+      <h2>Add Mentor</h2>
+
+      <div class="form-box">
+        <label>Mentor Name</label>
+        <input type="text" id="mentorName" placeholder="Enter mentor name">
+
+        <label>Mentor Email</label>
+        <input type="email" id="mentorEmail" placeholder="Enter mentor email">
+
+        <button onclick="addMentor()">Add Mentor</button>
+      </div>
+
+      <p id="mentorMsg" class="msg"></p>
+    </div>
+
+    <!-- ADD STUDENT SECTION -->
+    <div id="student" class="section hidden">
+      <h2>Add Student</h2>
+
+      <div class="form-box">
+        <label>Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter student name">
+
+        <label>Department</label>
+        <input type="text" id="studentDept" placeholder="Enter department">
+
+        <button onclick="addStudent()">Add Student</button>
+      </div>
+
+      <p id="studentMsg" class="msg"></p>
+    </div>
+
+    <!-- ASSIGN STUDENT SECTION -->
+    <div id="assign" class="section hidden">
+      <h2>Assign Student to Mentor</h2>
+
+      <div class="form-box">
+        <label>Select Student</label>
+        <select id="studentSelect"></select>
+
+        <label>Select Mentor</label>
+        <select id="mentorSelect"></select>
+
+        <button onclick="assignStudent()">Assign</button>
+      </div>
+
+      <p id="assignMsg" class="msg"></p>
+    </div>
+
+    <!-- VIEW USERS SECTION -->
+    <div id="view" class="section hidden">
+      <h2>Mentor List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mentor Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody id="mentorTable"></tbody>
+      </table>
+
+      <h2 style="margin-top:30px;">Student List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Department</th>
+            <th>Mentor Assigned</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>
